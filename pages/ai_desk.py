@@ -6,7 +6,7 @@ import datetime
 import time
 
 st.set_page_config(page_title="BTC/ETH 7-Agent 宇宙圓桌決策台", page_icon="🌍", layout="wide")
-st.markdown("<style>.block-container{padding:0.4rem;max-width:560px;margin:auto;}footer,#MainMenu{visibility:hidden;}body,.stApp{background:#05070c;color:#e2e8f0;}</style>", unsafe_allow_html=True)
+st.markdown("<style>.block-container{padding:0.4rem;max-width:560px;margin:auto;}footer,#MainMenu{visibility:hidden;}body,.stApp{background:#05070c;color:#e2e8f0;}div[data-testid='stHorizontalBlock']{flex-direction:row!important;flex-wrap:nowrap!important;gap:6px!important;}div[data-testid='column']{min-width:0!important;flex:1!important;}</style>", unsafe_allow_html=True)
 
 c1, c2, c3 = st.columns([1.2, 1.2, 1.3])
 with c1:

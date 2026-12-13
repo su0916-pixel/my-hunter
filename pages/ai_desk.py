@@ -6,17 +6,19 @@ import datetime
 import time
 
 st.set_page_config(page_title="BTC/ETH 7-Agent 宇宙圓桌決策台", page_icon="🌍", layout="wide")
-st.markdown("<style>.block-container{padding-top:3.2rem!important;padding-left:0.5rem!important;padding-right:0.5rem!important;max-width:560px;margin:auto;}footer,#MainMenu{visibility:hidden;}body,.stApp{background:#05070c;color:#e2e8f0;}div[data-testid='stHorizontalBlock']{flex-direction:row!important;flex-wrap:nowrap!important;gap:6px!important;}div[data-testid='column']{min-width:0!important;flex:1!important;}</style>", unsafe_allow_html=True)
+st.markdown("<style>.block-container{padding-top:3.2rem!important;padding-left:0.5rem!important;padding-right:0.5rem!important;max-width:540px;margin:auto;}footer,#MainMenu{visibility:hidden;}body,.stApp{background:#05070c;color:#e2e8f0;}</style>", unsafe_allow_html=True)
 
-c1, c2, c3 = st.columns([1.2, 1.2, 1.3])
-with c1:
-    btn_btc = st.button("₿ 審核 BTC", use_container_width=True, type="primary")
-with c2:
-    btn_eth = st.button("Ξ 審核 ETH", use_container_width=True, type="primary")
-with c3:
-    cap = st.number_input("本金(U)", min_value=5.0, max_value=100000.0, value=30.0, step=5.0, label_visibility="collapsed")
+qp = st.query_params
+sym = qp.get("s", None)
+cap = float(qp.get("c", "30"))
 
-sym = "ETH" if btn_eth else ("BTC" if btn_btc else None)
+st.markdown(f"""
+<form method="get" style="display:flex;gap:6px;align-items:center;width:100%;margin-bottom:6px;">
+  <input name="c" type="number" step="5" min="5" value="{cap:.0f}" style="width:68px;background:#131926;border:1px solid #334155;color:#fcd34d;padding:8px 6px;border-radius:8px;font-weight:900;font-size:13px;text-align:center;" title="本金(U)">
+  <button name="s" value="BTC" type="submit" style="flex:1;background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border:none;padding:9px 4px;border-radius:8px;font-weight:900;font-size:13px;cursor:pointer;">₿ 審核BTC</button>
+  <button name="s" value="ETH" type="submit" style="flex:1;background:linear-gradient(135deg,#38bdf8,#0284c7);color:#000;border:none;padding:9px 4px;border-radius:8px;font-weight:900;font-size:13px;cursor:pointer;">Ξ 審核ETH</button>
+</form>
+""", unsafe_allow_html=True)
 
 def fetch_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})

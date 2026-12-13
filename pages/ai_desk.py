@@ -152,12 +152,20 @@ js_lines = [
     "const sleep = ms => new Promise(r => setTimeout(r, ms));",
     "const logs = document.getElementById('logs');",
     "function beep(f, d, t) { try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.type = t || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.08, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + d); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + d); } catch(e) {} }",
-    "async function orb(x, y, col) { const p = document.getElementById('pulse'); p.setAttribute('fill', col); p.setAttribute('r', '5'); for (let i = 0; i <= 10; i++) { p.setAttribute('cx', x + (270 - x) * (i / 10)); p.setAttribute('cy', y + (202 - y) * (i / 10)); await sleep(20); } p.setAttribute('r', '0'); }",
+    "async function orb(x, y, col) { const p = document.getElementById('pulse'); p.setAttribute('fill', col); p.setAttribute('r', '5'); for (let i = 0; i <= 10; i++) { p.setAttribute('cx', x + (270 - x) * (i / 10)); p.setAttribute('cy', y + (202 - y) * (i / 10)); await sleep(18); } p.setAttribute('r', '0'); }",
     "function log(col, ti, tx, vd, url) { const d = document.createElement('div'); d.className = 'li' + (vd ? ' vd' : ''); if (!vd) d.style.borderLeftColor = col; const b = document.createElement('b'); b.style.color = col; b.textContent = ti + '：'; d.appendChild(b); d.appendChild(document.createTextNode(tx)); if (vd && url) { d.appendChild(document.createElement('br')); const a = document.createElement('a'); a.className = 'go'; a.href = url; a.target = '_blank'; a.textContent = '⚡ 前往 OKX 開單 (' + data.sym + '/USDT)'; d.appendChild(a); } logs.appendChild(d); }",
-    "(async () => { if (err) { logs.innerHTML = ''; log('#f43f5e', '⚠️ 查詢失敗', err, false, ''); return; } if (!data) return; logs.innerHTML = ''; document.getElementById('sc').textContent = '7-Agent 機甲艦橋會議中...';",
-    "const st = [['n1','l1','#38bdf8','s1',data.s1,'[01 市場雷達]',data.l1,124,73,440],['n2','l2','#a855f7','s2',data.s2,'[02 量能偵測]',data.l2,416,73,500],['n3','l3','#10b981','s3',data.s3,'[03 策略規劃]',data.l3,124,332,560],['n4','l4','#f59e0b','s4',data.s4,'[04 風控守衛]',data.l4,416,332,620],['n6','l6','#ec4899','s6',data.s6,'[06 情緒預言家]',data.l6,470,202,680],['n5','l5','#f43f5e','s5',data.s5,'[05 唱反調惡魔]',data.l5,70,202,330]];",
-    "for (const x of st) { document.getElementById(x.at(0)).classList.add('active'); document.getElementById(x.at(1)).setAttribute('stroke', x.at(2)); document.getElementById(x.at(3)).textContent = x.at(4); beep(x.at(9), 0.11, 'triangle'); log(x.at(2), x.at(5), x.at(6), false, ''); await orb(x.at(7), x.at(8), x.at(2)); await sleep(180); }",
-    "document.getElementById('chief').classList.add('active'); document.getElementById('sc').textContent = data.sc; document.getElementById('arena').classList.add(data.passed ? 'pass' : 'reject'); if (data.passed) beep(880, 0.25, 'sine'); else beep(180, 0.35, 'sawtooth'); log('#fcd34d', '[CHIEF 總管最終裁決]', data.lc, true, data.passed ? data.okx : ''); })();"
+    "(async () => { if (err) { logs.innerHTML = ''; log('#f43f5e', '⚠️ 查詢失敗', err, false, ''); return; } if (!data) return; logs.innerHTML = ''; document.getElementById('sc').textContent = '圓桌激烈辯論中...';",
+    "const debate = [",
+    "  ['n1','l1','#38bdf8','s1',data.s1,'[01 市場雷達]',data.l1 + ' 各位，目標已鎖定，請評估！',124,73,440],",
+    "  ['n2','l2','#a855f7','s2',data.s2,'[02 量能偵測]','@01 收到！' + data.l2,416,73,500],",
+    "  ['n3','l3','#10b981','s3',data.s3,'[03 策略規劃]','@02 依均線結構，' + data.l3 + ' 我建議準備埋伏！',124,332,560],",
+    "  ['n5','l5','#f43f5e','s5',data.s5,'[05 唱反調惡魔]','@03 策略規劃 我強烈反對！' + data.l5 + ' 現在進場根本是送頭！',70,202,320],",
+    "  ['n6','l6','#ec4899','s6',data.s6,'[06 情緒預言家]','@05 惡魔說得有理，補充全網數據：' + data.l6,470,202,680],",
+    "  ['n3','l3','#10b981','s3',data.s3,'[03 策略規劃 (反駁)]','@05 @06 但只要嚴格掛限價不追高、設好停損，盈虧比依然划算！',124,332,580],",
+    "  ['n4','l4','#f59e0b','s4',data.s4,'[04 風控守衛 (拍桌)]','都別吵了！規矩我來定：' + data.l4 + ' 誰敢開高倍數我直接否決！',416,332,640]",
+    "];",
+    "for (const x of debate) { document.getElementById(x.at(0)).classList.add('active'); document.getElementById(x.at(1)).setAttribute('stroke', x.at(2)); document.getElementById(x.at(3)).textContent = x.at(4); beep(x.at(9), 0.1, 'triangle'); log(x.at(2), x.at(5), x.at(6), false, ''); await orb(x.at(7), x.at(8), x.at(2)); await sleep(240); }",
+    "document.getElementById('chief').classList.add('active'); document.getElementById('sc').textContent = data.sc; document.getElementById('arena').classList.add(data.passed ? 'pass' : 'reject'); if (data.passed) beep(880, 0.25, 'sine'); else beep(180, 0.35, 'sawtooth'); log('#fcd34d', '[CHIEF 總管最終裁決]', '聽完正反雙方交鋒，我拍板決定：' + data.lc, true, data.passed ? data.okx : ''); })();"
 ]
 css_txt = (
     "*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif;}"

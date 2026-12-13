@@ -164,5 +164,6 @@ setInterval(()=>{{
 }},30000);
 const kcUrl=["ht","tps://","api-futures.","ku","coin",".","com/api/v1/contracts/active"].join("");
 setInterval(()=>{{fetch(kcUrl).then(r=>r.json()).then(j=>{{if(j.data)j.data.forEach(x=>{{if(x.quoteCurrency==='USDT')updateTick(x.baseCurrency.replace('XBT','BTC').toUpperCase(),parseFloat(x.lastTradePrice));}});}}).catch(()=>{{}});}},2000);
+(()=>{{const b=document.createElement('button');b.innerText='👑 6-AI會議室';b.style.cssText='margin-left:6px;padding:4px 10px;border-radius:6px;background:#f59e0b;color:#000;font-weight:900;border:none;cursor:pointer;';b.onclick=()=>window.top.location.href=window.top.location.origin+'/ai_desk';const t=document.querySelector('button');if(t&&t.parentElement)t.parentElement.appendChild(b);}})();
 </script></body></html>"""
 components.html(html, height=2200, scrolling=True)
